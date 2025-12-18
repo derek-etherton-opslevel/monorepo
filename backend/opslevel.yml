@@ -1,0 +1,16 @@
+version: 1
+
+service:
+  name: calculator-api
+  description: A simple REST API for basic calculator operations built with Node.js and Express
+  owner: backend-team
+  tier: tier_3
+  lifecycle: generally_available
+  language: javascript
+  framework: express
+  product: calculator
+  tags:
+    - api
+    - calculator
+    - nodejs
+    - express
