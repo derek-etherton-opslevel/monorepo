@@ -1,0 +1,56 @@
+version: 1
+
+service:
+  name: calculator-api
+  description: A basic calculator API built with Node.js and Express
+  owner: backend-team
+  language: nodejs
+  framework: express
+  tier: tier_3
+  lifecycle: generally_available
+  product: calculator
+
+  tags:
+    - api
+    - calculator
+    - nodejs
+    - express
+    - rest
+
+  repositories:
+    - name: monorepo
+      directory: backend
+      default_branch: main
+
+  tools:
+    - category: continuous_integration
+      display_name: CI/CD Pipeline
+      url: https://github.com/example/monorepo/actions
+
+    - category: documentation
+      display_name: API Documentation
+      url: https://github.com/example/monorepo/blob/main/backend/README.md
+
+  dependencies:
+    - name: express
+      version: ^4.18.2
+      type: library
+    
+    - name: cors
+      version: ^2.8.5
+      type: library
+
+  contacts:
+    - type: email
+      name: Backend Team
+      value: backend-team@example.com
+
+  properties:
+    api_port: 3000
+    environment_variables:
+      - PORT
+    
+  healthcheck:
+    endpoint: /
+    protocol: http
+    port: 3000
