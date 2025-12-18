@@ -1,0 +1,60 @@
+# OpsLevel Service Definition for Calculator Frontend
+version: 1
+
+service:
+  name: calculator-frontend
+  description: A modern React-based frontend for the Calculator API. This application is designed to be independently deployable from the backend.
+  product: calculator
+  language: javascript
+  framework: react
+  tier: tier_3
+  lifecycle: generally_available
+  
+  owner: platform-team
+  
+  tags:
+    - frontend
+    - react
+    - vite
+    - ui
+    - calculator
+    - independently-deployable
+  
+  repositories:
+    - name: monorepo
+      directory: /frontend
+      
+  dependencies:
+    - calculator-api
+  
+  tools:
+    - category: code
+      displayName: GitHub
+      url: https://github.com/example/monorepo
+      
+    - category: deployment
+      displayName: Deployment Docs
+      url: https://github.com/example/monorepo/blob/main/frontend/README.md
+      
+  properties:
+    environment_variables:
+      - VITE_API_URL
+    
+    deployment_types:
+      - Static Hosting (Vercel, Netlify)
+      - Docker Container
+      - Traditional Server (Nginx)
+      
+    tech_stack:
+      - React 18
+      - Vite
+      - Node.js 16+
+      
+    api_consumption:
+      - calculator-api
+      
+    features:
+      - Modern responsive UI
+      - Basic calculator operations (add, subtract, multiply, divide)
+      - Configurable API endpoint via environment variables
+      - Mobile-friendly responsive layout
