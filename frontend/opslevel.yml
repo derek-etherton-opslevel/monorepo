@@ -1,0 +1,31 @@
+version: 1
+
+service:
+  name: calculator-frontend
+  description: "Calculator frontend that consumes the calculator API"
+  language: javascript
+  framework: react
+  tier: tier_3
+  lifecycle: generally_available
+  product: calculator
+  
+  tags:
+    - "frontend"
+    - "react"
+    - "vite"
+    - "calculator"
+  
+  tools:
+    - name: repository
+      category: code
+      url: https://github.com/your-org/monorepo
+      environment: production
+  
+  repositories:
+    - name: calculator-monorepo
+      directory: frontend
+      
+  dependencies:
+    - react
+    - react-dom
+    - vite
