@@ -1,0 +1,115 @@
+# OpsLevel Service Configuration
+# This file serves as a service catalog descriptor for automatic service discovery,
+# metadata declaration, and integration with OpsLevel's service maturity and compliance tracking.
+
+version: 1
+
+# Service metadata
+name: calculator-api
+description: A basic calculator API built with Node.js and Express that provides RESTful endpoints for basic arithmetic operations (addition, subtraction, multiplication, division)
+
+# Service tier/criticality level
+tier: tier_3
+criticality: low
+
+# Owner information - team/individual responsible for the service
+owner: backend-team
+team: backend-team
+
+# Primary programming language and framework
+language: javascript
+framework: express
+languages:
+  - javascript
+  - nodejs
+
+# Lifecycle stage indicator
+lifecycle: production
+lifecycle_stage: production
+
+# Repository and documentation links for service discoverability
+repository: https://github.com/organization/monorepo
+repo_path: backend
+documentation: https://github.com/organization/monorepo/tree/main/backend/README.md
+
+# Service tags for categorization and filtering
+tags:
+  - api
+  - calculator
+  - rest
+  - nodejs
+  - express
+  - backend
+  - microservice
+  - cors-enabled
+
+# Dependency declarations for upstream and downstream services
+dependencies:
+  upstream: []
+  downstream:
+    - calculator-frontend
+
+# Contact methods and escalation channels for on-call support
+contact:
+  email: backend-team@organization.com
+  slack_channel: "#backend-support"
+  pagerduty: backend-on-call
+
+# Service endpoints and health checks
+endpoints:
+  - name: health-check
+    url: /
+    method: GET
+    description: API health check and information endpoint
+  - name: addition
+    url: /api/add
+    method: POST
+    description: Performs addition of two numbers
+  - name: subtraction
+    url: /api/subtract
+    method: POST
+    description: Performs subtraction of two numbers
+  - name: multiplication
+    url: /api/multiply
+    method: POST
+    description: Performs multiplication of two numbers
+  - name: division
+    url: /api/divide
+    method: POST
+    description: Performs division of two numbers
+
+# Custom properties relevant to organizational standards and tooling
+properties:
+  runtime: nodejs
+  runtime_version: ">=14.0.0"
+  deployment_type: container
+  monitoring_enabled: true
+  logging_enabled: true
+  cors_enabled: true
+  api_versioning: false
+  rate_limiting: false
+  authentication: none
+  authorization: none
+  data_classification: public
+  pii_data: false
+  compliance_requirements: []
+  sla_tier: standard
+  backup_required: false
+  disaster_recovery_plan: false
+
+# Infrastructure and deployment information
+infrastructure:
+  cloud_provider: aws
+  region: us-east-1
+  deployment_method: ci_cd
+  container_registry: ecr
+  orchestration: kubernetes
+
+# Monitoring and observability
+observability:
+  metrics_enabled: true
+  tracing_enabled: false
+  logging_provider: cloudwatch
+  alerting_channels:
+    - slack
+    - email
