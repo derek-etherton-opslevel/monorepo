@@ -1,0 +1,86 @@
+# OpsLevel Service Metadata
+# Documentation: https://docs.opslevel.com/docs/opslevel-yml
+
+version: 1
+
+service:
+  name: calculator-monorepo
+  description: A full-stack calculator application with independently deployable frontend and backend components
+  owner: platform-team
+  lifecycle: generally_available
+  tier: tier_3
+  language: javascript
+  framework: express
+  product: calculator
+  tags:
+    - monorepo
+    - calculator
+    - nodejs
+    - react
+    - express
+    - api
+
+# Repository information
+repositories:
+  - name: calculator-monorepo
+    directory: /
+    default_alias: main
+
+# Components/Services within the monorepo
+components:
+  - name: calculator-backend
+    description: Node.js + Express REST API for calculator operations
+    directory: /backend
+    owner: platform-team
+    lifecycle: generally_available
+    tier: tier_3
+    language: javascript
+    framework: express
+    tags:
+      - api
+      - backend
+      - nodejs
+      - express
+    
+  - name: calculator-frontend
+    description: React + Vite UI for calculator interface
+    directory: /frontend
+    owner: platform-team
+    lifecycle: generally_available
+    tier: tier_3
+    language: javascript
+    framework: react
+    tags:
+      - frontend
+      - react
+      - vite
+      - ui
+
+# Tools and integrations
+tools:
+  - category: deployment
+    displayName: Various Cloud Providers
+    url: https://docs.opslevel.com
+
+# Dependencies
+dependencies:
+  - service: calculator-backend
+    note: Frontend depends on backend API
+
+# API endpoints
+api:
+  - method: GET
+    path: /
+    description: Health check endpoint
+  - method: POST
+    path: /api/add
+    description: Addition operation
+  - method: POST
+    path: /api/subtract
+    description: Subtraction operation
+  - method: POST
+    path: /api/multiply
+    description: Multiplication operation
+  - method: POST
+    path: /api/divide
+    description: Division operation
