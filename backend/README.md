@@ -1,5 +1,13 @@
 # Calculator API
 
+```
+     /\_/\
+    ( o.o )
+     > ^ <
+    /|   |\
+   (_|   |_)
+```
+
 A simple REST API for basic calculator operations built with Node.js and Express.
 
 ## Features
